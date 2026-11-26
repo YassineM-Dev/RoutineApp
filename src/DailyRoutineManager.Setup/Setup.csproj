@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>DailyRoutineManager_Setup</AssemblyName>
+    <RootNamespace>DailyRoutineManagerSetup</RootNamespace>
+    <ApplicationIcon>..\..\logo.ico</ApplicationIcon>
+    <Product>Daily Routine Manager Installer</Product>
+    <Version>6.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <Resource Include="..\..\assets\logo_ui.png" Link="logo_ui.png" />
+    <Resource Include="..\..\logo.ico" Link="logo.ico" />
+    <EmbeddedResource Include="..\..\DailyRoutineManager.exe" LogicalName="DailyRoutineManager.exe" />
+    <EmbeddedResource Include="..\..\logo.ico" LogicalName="logo.ico" />
+  </ItemGroup>
+</Project>

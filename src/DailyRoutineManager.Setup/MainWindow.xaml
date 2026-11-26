@@ -1,0 +1,21 @@
+<Window x:Class="DailyRoutineManagerSetup.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Daily Routine Manager — Setup"
+        Width="440" Height="320"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        Background="White"
+        Icon="pack://application:,,,/logo.ico">
+    <Grid Margin="28">
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+            <Image Source="pack://application:,,,/logo_ui.png" Width="76" Height="76" HorizontalAlignment="Center" Margin="0,0,0,14"/>
+            <TextBlock Text="Daily Routine Manager" FontSize="20" FontWeight="Black" Foreground="#FF111827" HorizontalAlignment="Center"/>
+            <TextBlock x:Name="StatusText" Text="Install on Windows with Desktop &amp; Start Menu shortcuts" FontSize="12.5" Foreground="#FF6B7280" HorizontalAlignment="Center" TextAlignment="Center" Margin="0,6,0,22"/>
+
+            <Button x:Name="InstallBtn" Content="Install Now" Width="190" Height="42"
+                    Background="#FF111827" Foreground="White" FontWeight="Bold" FontSize="14"
+                    BorderThickness="0" Cursor="Hand" Click="OnInstallClick"/>
+        </StackPanel>
+    </Grid>
+</Window>
