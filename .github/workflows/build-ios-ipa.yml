@@ -1,0 +1,48 @@
+name: Build iOS IPA (JOYBOY Routine)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'src/ios/**'
+
+jobs:
+  build-ipa:
+    runs-on: macos-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: src/ios
+        run: xcodegen generate
+
+      - name: Build unsigned iOS app
+        working-directory: src/ios
+        run: |
+          xcodebuild \
+            -project JoyboyRoutine.xcodeproj \
+            -scheme JoyboyRoutine \
+            -configuration Release \
+            -sdk iphoneos \
+            -derivedDataPath build \
+            CODE_SIGN_IDENTITY="" \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_ALLOWED=NO \
+            build
+
+      - name: Package unsigned .ipa (for Sideloadly / AltStore / TrollStore)
+        working-directory: src/ios
+        run: |
+          mkdir -p Payload
+          cp -r build/Build/Products/Release-iphoneos/JoyboyRoutine.app Payload/
+          zip -r ../../JoyboyRoutine.ipa Payload
+
+      - name: Upload JoyboyRoutine.ipa artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: JoyboyRoutine-iOS-IPA
+          path: JoyboyRoutine.ipa

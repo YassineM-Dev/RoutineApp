@@ -1,0 +1,62 @@
+<Window x:Class="JoyboyRoutine.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="JOYBOY Routine"
+        Width="780" Height="640" MinWidth="560" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Background="White"
+        Icon="pack://application:,,,/logo.ico"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="62"/>
+            <RowDefinition Height="52"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- TOP BAR -->
+        <Border Grid.Row="0" Background="White" BorderBrush="#FFE5E7EB" BorderThickness="0,0,0,1" Padding="18,0">
+            <Grid>
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                    <!-- 3-Language Switcher: AR / FR / EN -->
+                    <StackPanel Orientation="Horizontal" Margin="0,0,10,0">
+                        <Button x:Name="LangArBtn" Style="{StaticResource LightBtn}" Content="AR" Padding="9,5,9,5" Margin="0,0,3,0" Click="OnLangAr"/>
+                        <Button x:Name="LangFrBtn" Style="{StaticResource LightBtn}" Content="FR" Padding="9,5,9,5" Margin="0,0,3,0" Click="OnLangFr"/>
+                        <Button x:Name="LangEnBtn" Style="{StaticResource LightBtn}" Content="EN" Padding="9,5,9,5" Click="OnLangEn"/>
+                    </StackPanel>
+
+                    <Button x:Name="ResetDayBtn" Style="{StaticResource LightBtn}" Content="يوم جديد" Click="OnResetAllClick" Margin="0,0,10,0"/>
+
+                    <Border x:Name="DiscordBadge" Background="#FFF0FDF4" BorderBrush="#FFBBF7D0" BorderThickness="1" CornerRadius="6" Padding="10,4" VerticalAlignment="Center">
+                        <TextBlock x:Name="DiscordStatusText" Text="Discord..." FontSize="11.5" FontWeight="SemiBold" Foreground="#FF15803D"/>
+                    </Border>
+                </StackPanel>
+
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
+                    <TextBlock Text="JOYBOY Routine" FontWeight="Black" FontSize="17" Foreground="#FF111827" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Border Width="38" Height="38" CornerRadius="8" Background="#FF111827" Padding="2">
+                        <Image Source="pack://application:,,,/logo_ui.png" Stretch="Uniform"/>
+                    </Border>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- CLEAN 5-TAB BAR (Programmes, Tasks, Salat, Study, Notes) -->
+        <Border Grid.Row="1" Background="#FFF9FAFB" BorderBrush="#FFE5E7EB" BorderThickness="0,0,0,1" Padding="16,0">
+            <StackPanel x:Name="TabsBarPanel" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center" FlowDirection="RightToLeft">
+                <Button x:Name="TabProgrammes" Style="{StaticResource LightBtn}" Content="برامجي" Margin="0,0,6,0" Click="OnTabProgrammes"/>
+                <Button x:Name="TabTasks" Style="{StaticResource LightBtn}" Content="المهام" Margin="0,0,6,0" Click="OnTabTasks"/>
+                <Button x:Name="TabSalat" Style="{StaticResource LightBtn}" Content="الصلاة" Margin="0,0,6,0" Click="OnTabSalat"/>
+                <Button x:Name="TabKraya" Style="{StaticResource LightBtn}" Content="القراية" Margin="0,0,6,0" Click="OnTabKraya"/>
+                <Button x:Name="TabNotes" Style="{StaticResource LightBtn}" Content="الملاحظات" Click="OnTabNotes"/>
+            </StackPanel>
+        </Border>
+
+        <!-- SINGLE CLEAN CONTENT AREA -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto" Padding="24">
+            <StackPanel x:Name="ContentArea" FlowDirection="RightToLeft" MaxWidth="640"/>
+        </ScrollViewer>
+    </Grid>
+</Window>

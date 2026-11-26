@@ -1,0 +1,23 @@
+# .NET build artifacts
+bin/
+obj/
+dist_exe/
+*.pdb
+*.user
+*.suo
+.vs/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# iOS build artifacts
+src/ios/build/
+src/ios/Payload/
+src/ios/*.xcodeproj/
+src/android_res_build/
+
+# OS files
+.DS_Store
+Thumbs.db

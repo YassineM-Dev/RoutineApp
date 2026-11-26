@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>JOYBOY Routine</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background: #FFFFFF;
+    color: #111827;
+    font-family: 'Segoe UI', Tahoma, system-ui, sans-serif;
+    min-height: 100vh;
+  }
+
+  .top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    border-bottom: 1px solid #E5E7EB;
+    background: #FFFFFF;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .brand img {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: #111827;
+    object-fit: contain;
+    padding: 2px;
+  }
+
+  .brand-name {
+    font-size: 16px;
+    font-weight: 800;
+    color: #111827;
+  }
+
+  .top-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .lang-switch {
+    display: flex;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .lang-btn {
+    background: #FFFFFF;
+    color: #374151;
+    border: none;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .lang-btn.active {
+    background: #111827;
+    color: #FFFFFF;
+  }
+
+  .tabs {
+    display: flex;
+    gap: 6px;
+    padding: 10px 14px;
+    border-bottom: 1px solid #E5E7EB;
+    background: #F9FAFB;
+    overflow-x: auto;
+  }
+
+  .tab {
+    background: #FFFFFF;
+    color: #374151;
+    border: 1px solid #D1D5DB;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+
+  .tab.active {
+    background: #111827;
+    color: #FFFFFF;
+    border-color: #111827;
+  }
+
+  .main {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 20px 16px 48px;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 800;
+    color: #111827;
+  }
+
+  .prog-bar {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .prog-chip {
+    background: #F3F4F6;
+    color: #374151;
+    border: 1px solid #E5E7EB;
+    padding: 7px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .prog-chip.active {
+    background: #111827;
+    color: #FFFFFF;
+    border-color: #111827;
+  }
+
+  .add-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+
+  input, textarea {
+    flex: 1;
+    min-width: 120px;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    color: #111827;
+    background: #FFFFFF;
+    outline: none;
+  }
+
+  input:focus, textarea:focus {
+    border-color: #111827;
+  }
+
+  .time-input {
+    flex: 0 0 104px;
+    min-width: 96px;
+    text-align: center;
+  }
+
+  .btn {
+    background: #111827;
+    color: #FFFFFF;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: inherit;
+    white-space: nowrap;
+  }
+
+  .btn-light {
+    background: #F3F4F6;
+    color: #374151;
+    border: 1px solid #E5E7EB;
+    padding: 6px 11px;
+    font-size: 12.5px;
+  }
+
+  .btn-danger {
+    background: #FEF2F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+    padding: 6px 11px;
+    font-size: 12.5px;
+  }
+
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .row-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 14px;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    background: #FFFFFF;
+    gap: 10px;
+  }
+
+  .row-item.done {
+    background: #F0FDF4;
+    border-color: #BBF7D0;
+  }
+
+  .row-item.done .row-text {
+    text-decoration: line-through;
+    color: #9CA3AF;
+  }
+
+  .row-left {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    cursor: pointer;
+  }
+
+  .row-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .check-box {
+    width: 22px;
+    height: 22px;
+    border: 2px solid #9CA3AF;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    color: transparent;
+    flex-shrink: 0;
+  }
+
+  .row-item.done .check-box {
+    background: #16A34A;
+    border-color: #16A34A;
+    color: #FFFFFF;
+  }
+
+  .time-pill {
+    font-family: Consolas, monospace;
+    font-size: 12.5px;
+    font-weight: 700;
+    background: #F3F4F6;
+    color: #111827;
+    padding: 3px 8px;
+    border-radius: 6px;
+    white-space: nowrap;
+  }
+
+  .row-text {
+    font-size: 15px;
+    font-weight: 600;
+    color: #111827;
+  }
+
+  .note-box {
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 14px;
+    background: #FAFAFA;
+    margin-bottom: 10px;
+  }
+
+  .note-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+    font-size: 12px;
+    color: #6B7280;
+  }
+
+  .note-content {
+    font-size: 14.5px;
+    color: #111827;
+    white-space: pre-wrap;
+    line-height: 1.5;
+  }
+
+  .empty {
+    text-align: center;
+    color: #9CA3AF;
+    padding: 30px 12px;
+    font-size: 14px;
+    border: 1px dashed #E5E7EB;
+    border-radius: 10px;
+  }
+
+  .sub-box {
+    background: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+</style>
+</head>
+<body>
+
+  <header class="top-bar">
+    <div class="brand">
+      <img src="__LOGO_DATA_URI__" alt="Logo">
+      <span class="brand-name">JOYBOY Routine</span>
+    </div>
+    <div class="top-actions">
+      <div class="lang-switch">
+        <button class="lang-btn" id="lang-ar" onclick="setLang('ar')">AR</button>
+        <button class="lang-btn" id="lang-fr" onclick="setLang('fr')">FR</button>
+        <button class="lang-btn" id="lang-en" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="btn btn-light" id="btnNewDay" onclick="resetAllChecks()">يوم جديد</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabsBar">
+    <button class="tab active" data-tab="programmes" onclick="selectTab('programmes')"></button>
+    <button class="tab" data-tab="tasks" onclick="selectTab('tasks')"></button>
+    <button class="tab" data-tab="salat" onclick="selectTab('salat')"></button>
+    <button class="tab" data-tab="kraya" onclick="selectTab('kraya')"></button>
+    <button class="tab" data-tab="notes" onclick="selectTab('notes')"></button>
+  </nav>
+
+  <main class="main" id="mainArea"></main>
+
+<script>
+const KEY = 'joyboy_3lang_v3';
+
+const I18N = {
+  ar: {
+    dir: 'rtl',
+    newDay: 'يوم جديد',
+    tabs: { programmes: 'برامجي', tasks: 'المهام', salat: 'الصلاة', kraya: 'القراية', notes: 'الملاحظات' },
+    defaultProgName: 'برنامجي اليومي',
+    progTitle: 'اصنع برنامجك وحدك',
+    newProgPh: 'اسم برنامج جديد (مثلا: برنامج القراية، الويكاند...)',
+    createProg: 'صنع برنامج',
+    renameProg: 'تغيير الاسم',
+    deleteProg: 'حذف البرنامج',
+    progTaskPh: 'زيد مهمة لبرنامجك...',
+    emptyProg: 'البرنامج فارغ — اكتب الوقت والمهمة من الفوق وابدا اصنع برنامجك وحدك.',
+    add: 'إضافة',
+    edit: 'تعديل',
+    del: 'حذف',
+    save: 'حفظ',
+    doneLabel: 'صليت',
+    checkLabel: 'تحديد',
+    tasksTitle: 'مهامي',
+    tasksPh: 'اكتب أي مهمة تحب تزيدها وحدك...',
+    krayaTitle: 'القراية',
+    krayaPh: 'زيد درس أو مهمة قراية...',
+    emptyList: 'القائمة فارغة — زيد مهامك وحدك من الخانة الفوق.',
+    salatTitle: 'الصلاة',
+    salatPh: 'زيد ذكر، ورد قرآن، أو صلاة نافلة...',
+    prayers: { fajr: 'صلاة الفجر', dhuhr: 'صلاة الظهر', asr: 'صلاة العصر', maghrib: 'صلاة المغرب', isha: 'صلاة العشاء' },
+    notesTitle: 'الملاحظات',
+    notePh: 'اكتب ملاحظتك هنا...',
+    saveNote: 'حفظ الملاحظة',
+    noteLabel: 'ملاحظة',
+    emptyNotes: 'لا توجد ملاحظات — اكتب ملاحظتك الأولى من الفوق.',
+    promptRename: 'الاسم الجديد للبرنامج:',
+    promptEditTask: 'تعديل المهمة:',
+    promptEditNote: 'تعديل الملاحظة:'
+  },
+  fr: {
+    dir: 'ltr',
+    newDay: 'Nouveau jour',
+    tabs: { programmes: 'Programmes', tasks: 'Tâches', salat: 'Prière', kraya: 'Études', notes: 'Notes' },
+    defaultProgName: 'Mon Programme',
+    progTitle: 'Créer mon programme',
+    newProgPh: 'Nom du programme (ex: Études, Week-end...)',
+    createProg: 'Créer',
+    renameProg: 'Renommer',
+    deleteProg: 'Supprimer',
+    progTaskPh: 'Ajouter une tâche au programme...',
+    emptyProg: 'Programme vide — ajoutez une heure et une tâche ci-dessus.',
+    add: 'Ajouter',
+    edit: 'Modifier',
+    del: 'Supprimer',
+    save: 'Enregistrer',
+    doneLabel: 'Fait',
+    checkLabel: 'Valider',
+    tasksTitle: 'Mes Tâches',
+    tasksPh: 'Écrire une nouvelle tâche...',
+    krayaTitle: 'Études',
+    krayaPh: 'Ajouter un cours ou une révision...',
+    emptyList: 'Liste vide — ajoutez vos propres tâches ci-dessus.',
+    salatTitle: 'Prière',
+    salatPh: 'Ajouter un dhikr, Coran ou prière surérogatoire...',
+    prayers: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
+    notesTitle: 'Notes',
+    notePh: 'Écrire une note ici...',
+    saveNote: 'Enregistrer la note',
+    noteLabel: 'Note',
+    emptyNotes: 'Aucune note — écrivez votre première note ci-dessus.',
+    promptRename: 'Nouveau nom du programme :',
+    promptEditTask: 'Modifier la tâche :',
+    promptEditNote: 'Modifier la note :'
+  },
+  en: {
+    dir: 'ltr',
+    newDay: 'New Day',
+    tabs: { programmes: 'Programs', tasks: 'Tasks', salat: 'Prayer', kraya: 'Study', notes: 'Notes' },
+    defaultProgName: 'My Daily Program',
+    progTitle: 'Build Your Program',
+    newProgPh: 'New program name (e.g. Study Day, Weekend...)',
+    createProg: 'Create',
+    renameProg: 'Rename',
+    deleteProg: 'Delete',
+    progTaskPh: 'Add a task to your program...',
+    emptyProg: 'Program is empty — set a time and add your first task above.',
+    add: 'Add',
+    edit: 'Edit',
+    del: 'Delete',
+    save: 'Save',
+    doneLabel: 'Done',
+    checkLabel: 'Check',
+    tasksTitle: 'My Tasks',
+    tasksPh: 'Add any task yourself...',
+    krayaTitle: 'Study',
+    krayaPh: 'Add a subject or study task...',
+    emptyList: 'List is empty — add your own tasks above.',
+    salatTitle: 'Prayer',
+    salatPh: 'Add adhkar, Quran reading, or Sunnah prayer...',
+    prayers: { fajr: 'Fajr', dhuhr: 'Dhuhr', asr: 'Asr', maghrib: 'Maghrib', isha: 'Isha' },
+    notesTitle: 'Notes',
+    notePh: 'Write your note here...',
+    saveNote: 'Save Note',
+    noteLabel: 'Note',
+    emptyNotes: 'No notes yet — write your first note above.',
+    promptRename: 'New program name:',
+    promptEditTask: 'Edit task:',
+    promptEditNote: 'Edit note:'
+  }
+};
+
+const DEFAULT_STATE = {
+  lang: 'ar',
+  activeProgId: 'prog_1',
+  programmes: [{ id: 'prog_1', name: 'برنامجي اليومي', items: [] }],
+  tasks: [],
+  salat: [
+    { id: 'fajr',    fixed: true, done: false },
+    { id: 'dhuhr',   fixed: true, done: false },
+    { id: 'asr',     fixed: true, done: false },
+    { id: 'maghrib', fixed: true, done: false },
+    { id: 'isha',    fixed: true, done: false }
+  ],
+  kraya: [],
+  notes: []
+};
+
+let state = load();
+let currentTab = 'programmes';
+
+function t() {
+  return I18N[state.lang] || I18N.ar;
+}
+
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      const merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+      if (!merged.programmes || merged.programmes.length === 0) {
+        merged.programmes = [{ id: 'prog_1', name: I18N[merged.lang || 'ar'].defaultProgName, items: [] }];
+        merged.activeProgId = 'prog_1';
+      }
+      return merged;
+    }
+  } catch (e) {}
+  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+}
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  render();
+}
+
+function esc(s) {
+  return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function setLang(lang) {
+  state.lang = lang;
+  save();
+}
+
+function selectTab(tab) {
+  currentTab = tab;
+  render();
+}
+
+function getActiveProg() {
+  let p = state.programmes.find(x => x.id === state.activeProgId);
+  if (!p) {
+    p = state.programmes[0];
+    state.activeProgId = p.id;
+  }
+  return p;
+}
+
+function resetAllChecks() {
+  state.programmes.forEach(p => p.items.forEach(x => x.done = false));
+  state.tasks.forEach(x => x.done = false);
+  state.salat.forEach(x => x.done = false);
+  state.kraya.forEach(x => x.done = false);
+  save();
+}
+
+function renderChrome() {
+  const tr = t();
+  document.documentElement.lang = state.lang;
+  document.documentElement.dir = tr.dir;
+
+  ['ar', 'fr', 'en'].forEach(l => {
+    document.getElementById('lang-' + l).classList.toggle('active', state.lang === l);
+  });
+  document.getElementById('btnNewDay').textContent = tr.newDay;
+
+  document.querySelectorAll('.tab').forEach(btn => {
+    const key = btn.getAttribute('data-tab');
+    btn.textContent = tr.tabs[key];
+    btn.classList.toggle('active', key === currentTab);
+  });
+}
+
+function render() {
+  renderChrome();
+  const tr = t();
+  const box = document.getElementById('mainArea');
+
+  /* 1. PROGRAMMES */
+  if (currentTab === 'programmes') {
+    const prog = getActiveProg();
+    const sorted = [...prog.items].sort((a, b) => (a.from || '').localeCompare(b.from || ''));
+    const doneCnt = sorted.filter(x => x.done).length;
+
+    box.innerHTML = `
+      <div class="section-head">
+        <div class="section-title">${tr.progTitle}</div>
+      </div>
+
+      <div class="sub-box">
+        <div class="add-row" style="margin-bottom:10px">
+          <input type="text" id="newProgName" placeholder="${esc(tr.newProgPh)}" onkeydown="if(event.key==='Enter') createProgramme()">
+          <button class="btn" onclick="createProgramme()">${tr.createProg}</button>
+        </div>
+        <div class="prog-bar">
+          ${state.programmes.map(p => `
+            <button class="prog-chip ${p.id === prog.id ? 'active' : ''}" onclick="switchProg('${p.id}')">
+              ${esc(p.name)}
+            </button>
+          `).join('')}
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div style="font-size:17px;font-weight:800">${esc(prog.name)} <span style="font-size:13px;color:#6B7280;font-weight:600">(${doneCnt}/${sorted.length})</span></div>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-light" onclick="renameActiveProg()">${tr.renameProg}</button>
+          ${state.programmes.length > 1 ? `<button class="btn btn-danger" onclick="deleteActiveProg()">${tr.deleteProg}</button>` : ''}
+        </div>
+      </div>
+
+      <div class="add-row">
+        <input type="time" id="progFrom" class="time-input" value="08:00">
+        <input type="time" id="progTo" class="time-input" value="09:00">
+        <input type="text" id="progTaskTitle" placeholder="${esc(tr.progTaskPh)}" onkeydown="if(event.key==='Enter') addProgItem()">
+        <button class="btn" onclick="addProgItem()">${tr.add}</button>
+      </div>
+
+      <div class="list">
+        ${sorted.length === 0
+          ? `<div class="empty">${tr.emptyProg}</div>`
+          : sorted.map(x => `
+            <div class="row-item ${x.done ? 'done' : ''}">
+              <div class="row-left" onclick="toggleProgItem('${x.id}')">
+                <div class="check-box">✓</div>
+                <span class="time-pill">${esc(x.from)}${x.to ? ' - ' + esc(x.to) : ''}</span>
+                <div class="row-text">${esc(x.title)}</div>
+              </div>
+              <div class="row-actions">
+                <button class="btn btn-light" onclick="editProgItem('${x.id}')">${tr.edit}</button>
+                <button class="btn btn-light" onclick="removeProgItem('${x.id}')">${tr.del}</button>
+              </div>
+            </div>
+          `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  /* 2. SALAT */
+  if (currentTab === 'salat') {
+    const doneCnt = state.salat.filter(x => x.done).length;
+    box.innerHTML = `
+      <div class="section-head">
+        <div class="section-title">${tr.salatTitle}</div>
+        <span style="font-size:14px;color:#6B7280;font-weight:700">${doneCnt} / ${state.salat.length}</span>
+      </div>
+      <div class="add-row">
+        <input type="text" id="inSalatExtra" placeholder="${esc(tr.salatPh)}" onkeydown="if(event.key==='Enter') addSalatExtra()">
+        <button class="btn" onclick="addSalatExtra()">${tr.add}</button>
+      </div>
+      <div class="list">
+        ${state.salat.map(p => {
+          const label = p.fixed ? (tr.prayers[p.id] || p.id) : p.title;
+          return `
+            <div class="row-item ${p.done ? 'done' : ''}">
+              <div class="row-left" onclick="toggleListItem('salat', '${p.id}')">
+                <div class="check-box">✓</div>
+                <div class="row-text">${esc(label)}</div>
+              </div>
+              <div class="row-actions">
+                <button class="btn btn-light" onclick="toggleListItem('salat', '${p.id}')">${p.done ? tr.doneLabel : tr.checkLabel}</button>
+                ${!p.fixed ? `<button class="btn btn-light" onclick="removeListItem('salat', '${p.id}')">${tr.del}</button>` : ''}
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  /* 3. NOTES */
+  if (currentTab === 'notes') {
+    box.innerHTML = `
+      <div class="section-head">
+        <div class="section-title">${tr.notesTitle}</div>
+      </div>
+      <div style="margin-bottom:16px">
+        <textarea id="inNote" rows="3" placeholder="${esc(tr.notePh)}" style="width:100%;margin-bottom:8px"></textarea>
+        <button class="btn" onclick="addNote()">${tr.saveNote}</button>
+      </div>
+      <div>
+        ${state.notes.length === 0
+          ? `<div class="empty">${tr.emptyNotes}</div>`
+          : state.notes.map(n => `
+            <div class="note-box">
+              <div class="note-top">
+                <span>${tr.noteLabel}</span>
+                <div style="display:flex;gap:6px">
+                  <button class="btn btn-light" onclick="editNote('${n.id}')">${tr.edit}</button>
+                  <button class="btn btn-light" onclick="removeListItem('notes', '${n.id}')">${tr.del}</button>
+                </div>
+              </div>
+              <div class="note-content">${esc(n.text)}</div>
+            </div>
+          `).join('')}
+      </div>
+    `;
+    return;
+  }
+
+  /* 4. TASKS / KRAYA */
+  const head = currentTab === 'tasks' ? tr.tasksTitle : tr.krayaTitle;
+  const ph = currentTab === 'tasks' ? tr.tasksPh : tr.krayaPh;
+  const arr = state[currentTab] || [];
+  const doneCnt = arr.filter(x => x.done).length;
+
+  box.innerHTML = `
+    <div class="section-head">
+      <div class="section-title">${head}</div>
+      <span style="font-size:13.5px;color:#6B7280;font-weight:700">${doneCnt} / ${arr.length}</span>
+    </div>
+    <div class="add-row">
+      <input type="text" id="inGeneric" placeholder="${esc(ph)}" onkeydown="if(event.key==='Enter') addGeneric('${currentTab}')">
+      <button class="btn" onclick="addGeneric('${currentTab}')">${tr.add}</button>
+    </div>
+    <div class="list">
+      ${arr.length === 0
+        ? `<div class="empty">${tr.emptyList}</div>`
+        : arr.map(x => `
+          <div class="row-item ${x.done ? 'done' : ''}">
+            <div class="row-left" onclick="toggleListItem('${currentTab}', '${x.id}')">
+              <div class="check-box">✓</div>
+              <div class="row-text">${esc(x.title)}</div>
+            </div>
+            <div class="row-actions">
+              <button class="btn btn-light" onclick="editListItem('${currentTab}', '${x.id}')">${tr.edit}</button>
+              <button class="btn btn-light" onclick="removeListItem('${currentTab}', '${x.id}')">${tr.del}</button>
+            </div>
+          </div>
+        `).join('')}
+    </div>
+  `;
+}
+
+function createProgramme() {
+  const inp = document.getElementById('newProgName');
+  const name = inp.value.trim();
+  if (!name) return;
+  const id = 'prog_' + Date.now();
+  state.programmes.push({ id, name, items: [] });
+  state.activeProgId = id;
+  save();
+}
+
+function switchProg(id) { state.activeProgId = id; save(); }
+
+function renameActiveProg() {
+  const prog = getActiveProg();
+  const next = prompt(t().promptRename, prog.name);
+  if (next && next.trim()) { prog.name = next.trim(); save(); }
+}
+
+function deleteActiveProg() {
+  if (state.programmes.length <= 1) return;
+  state.programmes = state.programmes.filter(p => p.id !== state.activeProgId);
+  state.activeProgId = state.programmes[0].id;
+  save();
+}
+
+function addProgItem() {
+  const from = document.getElementById('progFrom').value || '';
+  const to = document.getElementById('progTo').value || '';
+  const title = document.getElementById('progTaskTitle').value.trim();
+  if (!title) return;
+  getActiveProg().items.push({ id: 'pi_' + Date.now(), from, to, title, done: false });
+  save();
+}
+
+function toggleProgItem(id) {
+  const item = getActiveProg().items.find(x => x.id === id);
+  if (item) { item.done = !item.done; save(); }
+}
+
+function editProgItem(id) {
+  const item = getActiveProg().items.find(x => x.id === id);
+  if (!item) return;
+  const next = prompt(t().promptEditTask, item.title);
+  if (next !== null && next.trim()) { item.title = next.trim(); save(); }
+}
+
+function removeProgItem(id) {
+  const prog = getActiveProg();
+  prog.items = prog.items.filter(x => x.id !== id);
+  save();
+}
+
+function addSalatExtra() {
+  const v = document.getElementById('inSalatExtra').value.trim();
+  if (!v) return;
+  state.salat.push({ id: 'sl_' + Date.now(), title: v, done: false, fixed: false });
+  save();
+}
+
+function addGeneric(listName) {
+  const v = document.getElementById('inGeneric').value.trim();
+  if (!v) return;
+  state[listName].push({ id: String(Date.now()), title: v, done: false });
+  save();
+}
+
+function toggleListItem(listName, id) {
+  const item = (state[listName] || []).find(x => x.id === id);
+  if (item) { item.done = !item.done; save(); }
+}
+
+function editListItem(listName, id) {
+  const item = (state[listName] || []).find(x => x.id === id);
+  if (!item) return;
+  const next = prompt(t().promptEditTask, item.title);
+  if (next !== null && next.trim()) { item.title = next.trim(); save(); }
+}
+
+function removeListItem(listName, id) {
+  state[listName] = (state[listName] || []).filter(x => x.id !== id);
+  save();
+}
+
+function addNote() {
+  const txt = document.getElementById('inNote').value.trim();
+  if (!txt) return;
+  state.notes.unshift({ id: String(Date.now()), text: txt });
+  save();
+}
+
+function editNote(id) {
+  const n = state.notes.find(x => x.id === id);
+  if (!n) return;
+  const next = prompt(t().promptEditNote, n.text);
+  if (next !== null && next.trim()) { n.text = next.trim(); save(); }
+}
+
+render();
+</script>
+</body>
+</html>
