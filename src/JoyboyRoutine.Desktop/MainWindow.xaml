@@ -1,7 +1,7 @@
 <Window x:Class="JoyboyRoutine.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="JOYBOY Routine"
+        Title="Daily Routine Manager"
         Width="780" Height="640" MinWidth="560" MinHeight="480"
         WindowStartupLocation="CenterScreen"
         Background="White"
@@ -35,8 +35,8 @@
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-                    <TextBlock Text="JOYBOY Routine" FontWeight="Black" FontSize="17" Foreground="#FF111827" VerticalAlignment="Center" Margin="0,0,10,0"/>
-                    <Border Width="38" Height="38" CornerRadius="8" Background="#FF111827" Padding="2">
+                    <TextBlock Text="Daily Routine Manager" FontWeight="Black" FontSize="17" Foreground="#FF111827" VerticalAlignment="Center" Margin="0,0,10,0"/>
+                    <Border Width="38" Height="38" CornerRadius="8" Background="Transparent">
                         <Image Source="pack://application:,,,/logo_ui.png" Stretch="Uniform"/>
                     </Border>
                 </StackPanel>

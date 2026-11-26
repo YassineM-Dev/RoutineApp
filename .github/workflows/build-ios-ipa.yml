@@ -1,4 +1,4 @@
-name: Build iOS IPA (JOYBOY Routine)
+name: Build iOS IPA (Daily Routine Manager)
 
 on:
   workflow_dispatch:
@@ -24,8 +24,8 @@ jobs:
         working-directory: src/ios
         run: |
           xcodebuild \
-            -project JoyboyRoutine.xcodeproj \
-            -scheme JoyboyRoutine \
+            -project DailyRoutineManager.xcodeproj \
+            -scheme DailyRoutineManager \
             -configuration Release \
             -sdk iphoneos \
             -derivedDataPath build \
@@ -38,11 +38,11 @@ jobs:
         working-directory: src/ios
         run: |
           mkdir -p Payload
-          cp -r build/Build/Products/Release-iphoneos/JoyboyRoutine.app Payload/
-          zip -r ../../JoyboyRoutine.ipa Payload
+          cp -r build/Build/Products/Release-iphoneos/DailyRoutineManager.app Payload/
+          zip -r ../../DailyRoutineManager.ipa Payload
 
-      - name: Upload JoyboyRoutine.ipa artifact
+      - name: Upload DailyRoutineManager.ipa artifact
         uses: actions/upload-artifact@v4
         with:
-          name: JoyboyRoutine-iOS-IPA
-          path: JoyboyRoutine.ipa
+          name: DailyRoutineManager-iOS-IPA
+          path: DailyRoutineManager.ipa

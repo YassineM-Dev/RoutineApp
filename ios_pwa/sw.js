@@ -1,4 +1,4 @@
-const CACHE_NAME = 'joyboy-routine-ios-v5';
+const CACHE_NAME = 'daily-routine-manager-ios-v6';
 const ASSETS = [
   './',
   './index.html',

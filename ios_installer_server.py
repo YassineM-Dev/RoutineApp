@@ -29,7 +29,7 @@ if __name__ == "__main__":
     ip = get_local_ip()
     url = f"http://{ip}:{PORT}/"
     print("=" * 60)
-    print("  JOYBOY ROUTINE - iOS (iPhone / iPad) INSTALLER")
+    print("  DAILY ROUTINE MANAGER - iOS (iPhone / iPad) INSTALLER")
     print("=" * 60)
     print(f"\n1. Connect your iPhone to the SAME Wi-Fi as this PC.")
     print(f"2. Scan this QR Code or open in Safari:\n\n   {url}\n")
@@ -40,7 +40,7 @@ if __name__ == "__main__":
     qr.print_ascii(invert=True)
 
     print("\n3. In Safari tap: Share -> Add to Home Screen (Sur l'ecran d'accueil).")
-    print("4. Open JOYBOY Routine from your Home Screen (works offline afterwards!).")
+    print("4. Open Daily Routine Manager from your Home Screen (works offline afterwards!).")
     print("\nPress Ctrl+C to stop this server.\n")
 
     with socketserver.TCPServer(("", PORT), Handler) as httpd:

@@ -8,13 +8,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <LangVersion>latest</LangVersion>
     <RootNamespace>JoyboyRoutine</RootNamespace>
-    <AssemblyName>JoyboyRoutine</AssemblyName>
+    <AssemblyName>DailyRoutineManager</AssemblyName>
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <ApplicationIcon>..\..\logo.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
-    <Product>JOYBOY ROUTINE #9</Product>
-    <Company>JOYBOY #9</Company>
-    <AssemblyTitle>JOYBOY ROUTINE #9 — Time &amp; Life Commander</AssemblyTitle>
+    <Version>6.0.0</Version>
+    <Product>Daily Routine Manager</Product>
+    <Company>YassineM-Dev</Company>
+    <AssemblyTitle>Daily Routine Manager</AssemblyTitle>
   </PropertyGroup>
 
   <ItemGroup>

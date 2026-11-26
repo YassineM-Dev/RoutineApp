@@ -1,6 +1,6 @@
 {
-  "name": "JOYBOY Routine",
-  "short_name": "JOYBOY",
+  "name": "Daily Routine Manager",
+  "short_name": "Routine",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#FFFFFF",

@@ -1,10 +1,10 @@
-name: JoyboyRoutine
+name: DailyRoutineManager
 options:
-  bundleIdPrefix: com.joyboy
+  bundleIdPrefix: com.dailyroutine
   deploymentTarget:
     iOS: "15.0"
 targets:
-  JoyboyRoutine:
+  DailyRoutineManager:
     type: application
     platform: iOS
     deploymentTarget: "15.0"
@@ -12,7 +12,8 @@ targets:
       - path: JoyboyRoutine
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: com.joyboy.routine
+        PRODUCT_NAME: DailyRoutineManager
+        PRODUCT_BUNDLE_IDENTIFIER: com.dailyroutine.manager
         INFOPLIST_FILE: JoyboyRoutine/Info.plist
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
         CODE_SIGNING_ALLOWED: NO

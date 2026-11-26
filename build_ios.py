@@ -4,21 +4,25 @@ from PIL import Image
 
 
 def make_ios_icon(logo_img, size):
-    bg = Image.new('RGBA', (size, size), (14, 14, 20, 255))
-    pad = int(size * 0.06)
-    resized = logo_img.resize((size - pad * 2, size - pad * 2), Image.Resampling.LANCZOS)
-    bg.alpha_composite(resized, (pad, pad))
+    bg = Image.new('RGBA', (size, size), (17, 24, 39, 255))
+    resized = logo_img.resize((size, size), Image.Resampling.LANCZOS)
+    bg.alpha_composite(resized, (0, 0))
     return bg.convert('RGB')
+
+
+def save_png_safe(im, path):
+    tmp = path + '.tmp'
+    im.save(tmp, 'PNG', optimize=True)
+    os.replace(tmp, path)
 
 
 def build_ios_assets():
     logo = Image.open('logo.png').convert('RGBA')
-    make_ios_icon(logo, 180).save('ios_pwa/apple-touch-icon.png', 'PNG', optimize=True)
-    make_ios_icon(logo, 512).save('ios_pwa/icon-512.png', 'PNG', optimize=True)
-    make_ios_icon(logo, 1024).save(
-        'src/ios/JoyboyRoutine/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png',
-        'PNG',
-        optimize=True
+    save_png_safe(make_ios_icon(logo, 180), 'ios_pwa/apple-touch-icon.png')
+    save_png_safe(make_ios_icon(logo, 512), 'ios_pwa/icon-512.png')
+    save_png_safe(
+        make_ios_icon(logo, 1024),
+        'src/ios/JoyboyRoutine/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png'
     )
 
     with open('src/web/index.html', 'r', encoding='utf-8') as f:
@@ -29,7 +33,7 @@ def build_ios_assets():
         '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">\n'
         '<meta name="apple-mobile-web-app-capable" content="yes">\n'
         '<meta name="apple-mobile-web-app-status-bar-style" content="default">\n'
-        '<meta name="apple-mobile-web-app-title" content="JOYBOY Routine">\n'
+        '<meta name="apple-mobile-web-app-title" content="Daily Routine Manager">\n'
         '<meta name="theme-color" content="#FFFFFF">\n'
         '<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">\n'
         '<link rel="manifest" href="manifest.json">'

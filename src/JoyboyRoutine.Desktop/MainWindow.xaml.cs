@@ -53,7 +53,7 @@ public sealed class DiscordRichPresence : IDisposable
     private NamedPipeClientStream? _pipe;
     private readonly long _startTimestamp = DateTimeOffset.UtcNow.ToUnixTimeSeconds();
     private string _avatarUrl = "https://cdn.discordapp.com/avatars/917442222838911019/a_d19b6f7c00ddba5e97598e30654a5973.gif";
-    private string _lastDetails = "JOYBOY Routine";
+    private string _lastDetails = "Daily Routine Manager";
     private string _lastState = "Organizing my day";
     private bool _disposed;
     private readonly Action<bool, string> _onStatusChanged;
@@ -158,14 +158,14 @@ public sealed class DiscordRichPresence : IDisposable
                 pid = Environment.ProcessId,
                 activity = new
                 {
-                    name = "JOYBOY Routine",
+                    name = "Daily Routine Manager",
                     details = _lastDetails,
                     state = _lastState,
                     timestamps = new { start = _startTimestamp },
                     assets = new
                     {
                         large_image = _avatarUrl,
-                        large_text = "JOYBOY Routine"
+                        large_text = "Daily Routine Manager"
                     }
                 }
             },
@@ -360,7 +360,7 @@ public partial class MainWindow : Window
             "salat"      => Tr("في قسم: الصلاة",       "Section : Prière",       "Section: Prayer"),
             "kraya"      => Tr("في قسم: القراية",      "Section : Études",       "Section: Study"),
             "notes"      => Tr("في قسم: الملاحظات",    "Section : Notes",        "Section: Notes"),
-            _            => "JOYBOY Routine"
+            _            => "Daily Routine Manager"
         };
 
         int salatDone = _state.Salat.Take(5).Count(x => x.Done);

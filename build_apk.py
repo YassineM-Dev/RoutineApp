@@ -60,13 +60,13 @@ def build_android_manifest():
         "http://schemas.android.com/apk/res/android",
         "manifest",
         "package",
-        "com.joyboy.routine",
-        "5.0.0",
+        "com.dailyroutine.manager",
+        "6.0.0",
         "uses-sdk",
         "application",
-        "JOYBOY Routine",
+        "Daily Routine Manager",
         "activity",
-        "com.joyboy.routine.MainActivity",
+        "com.dailyroutine.manager.MainActivity",
         "intent-filter",
         "action",
         "android.intent.action.MAIN",
@@ -124,9 +124,9 @@ def build_android_manifest():
 
     # <manifest>
     xml_nodes.extend(start_elem("manifest", [
-        make_attr(NS,   "versionCode", None,                 TYPE_INT_DEC, 5),
-        make_attr(NS,   "versionName", "5.0.0",              TYPE_STRING,  s_idx["5.0.0"]),
-        make_attr(None, "package",     "com.joyboy.routine", TYPE_STRING,  s_idx["com.joyboy.routine"]),
+        make_attr(NS,   "versionCode", None,                       TYPE_INT_DEC, 6),
+        make_attr(NS,   "versionName", "6.0.0",                    TYPE_STRING,  s_idx["6.0.0"]),
+        make_attr(None, "package",     "com.dailyroutine.manager", TYPE_STRING,  s_idx["com.dailyroutine.manager"]),
     ], 2))
 
     # <uses-sdk android:minSdkVersion="21" android:targetSdkVersion="29" />
@@ -138,18 +138,18 @@ def build_android_manifest():
 
     # <application> (@android:style/Theme.Light.NoTitleBar = 0x0103000d)
     xml_nodes.extend(start_elem("application", [
-        make_attr(NS, "theme",               None,             TYPE_REFERENCE, 0x0103000d),
-        make_attr(NS, "label",               "JOYBOY Routine", TYPE_STRING,    s_idx["JOYBOY Routine"]),
-        make_attr(NS, "icon",                None,             TYPE_REFERENCE, 0x7f010000),
-        make_attr(NS, "hardwareAccelerated", None,             TYPE_INT_BOOL,  0xFFFFFFFF),
+        make_attr(NS, "theme",               None,                    TYPE_REFERENCE, 0x0103000d),
+        make_attr(NS, "label",               "Daily Routine Manager", TYPE_STRING,    s_idx["Daily Routine Manager"]),
+        make_attr(NS, "icon",                None,                    TYPE_REFERENCE, 0x7f010000),
+        make_attr(NS, "hardwareAccelerated", None,                    TYPE_INT_BOOL,  0xFFFFFFFF),
     ], 8))
 
     # <activity>
     xml_nodes.extend(start_elem("activity", [
-        make_attr(NS, "label",         "JOYBOY Routine",                  TYPE_STRING,   s_idx["JOYBOY Routine"]),
-        make_attr(NS, "name",          "com.joyboy.routine.MainActivity", TYPE_STRING,   s_idx["com.joyboy.routine.MainActivity"]),
-        make_attr(NS, "exported",      None,                              TYPE_INT_BOOL, 0xFFFFFFFF),
-        make_attr(NS, "configChanges", None,                              TYPE_INT_HEX,  0x000004a0),
+        make_attr(NS, "label",         "Daily Routine Manager",                TYPE_STRING,   s_idx["Daily Routine Manager"]),
+        make_attr(NS, "name",          "com.dailyroutine.manager.MainActivity", TYPE_STRING,  s_idx["com.dailyroutine.manager.MainActivity"]),
+        make_attr(NS, "exported",      None,                                   TYPE_INT_BOOL, 0xFFFFFFFF),
+        make_attr(NS, "configChanges", None,                                   TYPE_INT_HEX,  0x000004a0),
     ], 10))
 
     # <intent-filter>
@@ -175,7 +175,7 @@ def build_android_manifest():
 
 
 def build_resources_arsc():
-    global_sp = build_string_pool_utf16(["res/drawable/icon.png", "JOYBOY Routine"])
+    global_sp = build_string_pool_utf16(["res/drawable/icon.png", "Daily Routine Manager"])
     type_sp = build_string_pool_utf16(["drawable", "string"])
     key_sp = build_string_pool_utf16(["icon", "app_name"])
 
@@ -201,7 +201,7 @@ def build_resources_arsc():
     )
 
     pkg_hdr_size = 288
-    pkg_name_utf16 = "com.joyboy.routine".encode('utf-16le').ljust(256, b'\x00')
+    pkg_name_utf16 = "com.dailyroutine.manager".encode('utf-16le').ljust(256, b'\x00')
     type_strings_offset = pkg_hdr_size
     key_strings_offset = pkg_hdr_size + len(type_sp)
     pkg_body = type_sp + key_sp + ts_drawable + t_drawable + ts_string + t_string
@@ -249,7 +249,7 @@ def build_classes_dex():
         "Landroid/webkit/WebSettings;",
         "Landroid/webkit/WebView;",
         "Landroid/webkit/WebViewClient;",
-        "Lcom/joyboy/routine/MainActivity;",
+        "Lcom/dailyroutine/manager/MainActivity;",
         "Ljava/lang/String;",
         "MainActivity.java",
         "V",
@@ -285,7 +285,7 @@ def build_classes_dex():
         "Landroid/webkit/WebSettings;",
         "Landroid/webkit/WebView;",
         "Landroid/webkit/WebViewClient;",
-        "Lcom/joyboy/routine/MainActivity;",
+        "Lcom/dailyroutine/manager/MainActivity;",
         "Ljava/lang/String;",
         "V",
         "Z",
@@ -309,7 +309,7 @@ def build_classes_dex():
     p_map = {(p[1], p[2]): i for i, p in enumerate(protos)}
 
     fields = [
-        ("Lcom/joyboy/routine/MainActivity;", "Landroid/webkit/WebView;", "webView")
+        ("Lcom/dailyroutine/manager/MainActivity;", "Landroid/webkit/WebView;", "webView")
     ]
 
     raw_methods = [
@@ -330,9 +330,9 @@ def build_classes_dex():
         ("Landroid/webkit/WebView;",          ("V", ("Landroid/webkit/WebChromeClient;",)), "setWebChromeClient"),
         ("Landroid/webkit/WebView;",          ("V", ("Landroid/webkit/WebViewClient;",)),   "setWebViewClient"),
         ("Landroid/webkit/WebViewClient;",    ("V", ()),                                    "<init>"),
-        ("Lcom/joyboy/routine/MainActivity;", ("V", ()),                                    "<init>"),
-        ("Lcom/joyboy/routine/MainActivity;", ("V", ()),                                    "onBackPressed"),
-        ("Lcom/joyboy/routine/MainActivity;", ("V", ("Landroid/os/Bundle;",)),              "onCreate"),
+        ("Lcom/dailyroutine/manager/MainActivity;", ("V", ()),                                    "<init>"),
+        ("Lcom/dailyroutine/manager/MainActivity;", ("V", ()),                                    "onBackPressed"),
+        ("Lcom/dailyroutine/manager/MainActivity;", ("V", ("Landroid/os/Bundle;",)),              "onCreate"),
     ]
     methods = sorted(raw_methods, key=lambda m: (t_map[m[0]], s_map[m[2]], p_map[m[1]]))
     m_map = {(m[0], m[2], m[1]): i for i, m in enumerate(methods)}
@@ -459,9 +459,9 @@ def build_classes_dex():
         data.append(0)
 
     class_data_off = data_off + len(data)
-    m_main_init     = m_map[("Lcom/joyboy/routine/MainActivity;", "<init>", ("V", ()))]
-    m_main_back     = m_map[("Lcom/joyboy/routine/MainActivity;", "onBackPressed", ("V", ()))]
-    m_main_oncreate = m_map[("Lcom/joyboy/routine/MainActivity;", "onCreate", ("V", ("Landroid/os/Bundle;",)))]
+    m_main_init     = m_map[("Lcom/dailyroutine/manager/MainActivity;", "<init>", ("V", ()))]
+    m_main_back     = m_map[("Lcom/dailyroutine/manager/MainActivity;", "onBackPressed", ("V", ()))]
+    m_main_oncreate = m_map[("Lcom/dailyroutine/manager/MainActivity;", "onCreate", ("V", ("Landroid/os/Bundle;",)))]
 
     virtual_methods = sorted([
         (m_main_back,     0x0001, off_code_back),
@@ -522,7 +522,7 @@ def build_classes_dex():
         tables.extend(struct.pack('<HHI', t_map[c_t], p_map[p_k], s_map[n_s]))
 
     tables.extend(struct.pack('<IIIIIIII',
-        t_map["Lcom/joyboy/routine/MainActivity;"],
+        t_map["Lcom/dailyroutine/manager/MainActivity;"],
         0x0001,
         t_map["Landroid/app/Activity;"],
         0,
@@ -565,8 +565,8 @@ def generate_signing_key_and_cert():
     key = rsa.generate_private_key(public_exponent=65537, key_size=2048)
     subject = issuer = x509.Name([
         x509.NameAttribute(NameOID.COUNTRY_NAME, "TN"),
-        x509.NameAttribute(NameOID.ORGANIZATION_NAME, "JOYBOY"),
-        x509.NameAttribute(NameOID.COMMON_NAME, "JOYBOY Routine"),
+        x509.NameAttribute(NameOID.ORGANIZATION_NAME, "Daily Routine Manager"),
+        x509.NameAttribute(NameOID.COMMON_NAME, "Daily Routine Manager"),
     ])
     now = datetime.datetime.now(datetime.timezone.utc)
     cert = (
@@ -828,4 +828,4 @@ def create_joyboy_apk(output_apk_path):
 
 
 if __name__ == '__main__':
-    create_joyboy_apk('JoyboyRoutine.apk')
+    create_joyboy_apk('DailyRoutineManager.apk')
